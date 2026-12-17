@@ -56,6 +56,16 @@ def main():
                 assert case_page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/heatbench/electric-baseboard-heat-pump.html'
                 assert case_page.locator('h1').inner_text() in case_page.title()
                 assert case_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                case_page.select_option('#area','ON')
+                assert case_page.is_disabled('#check-power')
+                assert case_page.get_attribute('#rebates','href') == '/rebateroutes/?province=ON&project=heat-pump&tenure='
+                case_page.select_option('#area','BC')
+                case_page.route('**/tariffbench/**', lambda route: route.fulfill(body='<p>Tariff Bench</p>',content_type='text/html'))
+                case_page.click('#check-power')
+                case_page.wait_for_url('**/tariffbench/#heating')
+                packet=case_page.evaluate("JSON.parse(sessionStorage.getItem('coolcode:tariffbench:heat-v1'))")
+                assert set(packet)=={'version','region','at','low','high'}
+                assert packet['region']=='bc' and 0 < packet['low'] <= packet['high']
                 browser.close()
             print("Browser checks passed: project subpath, heating calculations, saved scenarios, validation and mobile layout")
         finally:

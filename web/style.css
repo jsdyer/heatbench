@@ -4,3 +4,9 @@
 .task-links a { color: inherit; text-decoration: underline; text-underline-offset: .18em; font: inherit; }
 .task-links a:first-child { font-weight: bold; }
 h1 { overflow-wrap: anywhere; }
+#next-steps{border-top:4px solid var(--accent)}
+#next-steps a{font-weight:650}
+#next-steps button{white-space:normal;max-width:100%}
+#next-steps select{width:100%;min-width:0;max-width:100%}
+#next-steps [hidden]{display:none}
+#next-steps button:disabled{opacity:.58;cursor:not-allowed}

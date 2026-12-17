@@ -3,7 +3,7 @@
 Compare oil, natural gas, propane, electric-resistance and heat-pump operating scenarios from actual annual consumption. A local calculator, with no API key or scheduled collector.
 
 <!-- coolcode:guide -->
-Start with a complete year of bills and separate space heating from hot water, cooking and other electricity use. Enter your own marginal prices, equipment efficiency, seasonal COP range and backup share. Results show delivered heat, annual costs, savings ranges and simple payback. Initial values are clearly labelled examples, not current utility tariffs. Scenarios are saved only when requested, in this browser; CSV exports preserve the assumptions. This tool does not size heating equipment or establish rebate eligibility.
+Start with a complete year of bills and separate space heating from hot water, cooking and other electricity use. Enter your own marginal prices, equipment efficiency, seasonal COP range and backup share. Results show delivered heat, annual costs, savings ranges and simple payback. Initial values are clearly labelled examples, not current utility tariffs. Choose a province or territory to look up heat-pump programs. In BC, Manitoba, Saskatchewan or Nova Scotia, send estimated electricity use to Tariff Bench to see how the power bill might change. This tool does not size heating equipment or establish rebate eligibility.
 <!-- /coolcode:guide -->
 
 ## Method and limits
@@ -20,8 +20,16 @@ Edit `config/defaults.json` for documented starting assumptions and source refer
 
 Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py`. Preview `dist/` with a local HTTP server. The Pages workflow tests desktop/mobile interaction and publishes successful main builds. Set GitHub Pages source to GitHub Actions. No secrets, Cloudflare API handler, watchdog target or refresh guard is needed; the standard CoolCode visit counter uses the `heatbench` ID.
 
-Inputs do not leave the browser. Explicitly saved scenarios use `coolcode:heatbench:scenarios:v1`; clearing site storage removes them. The standard visit counter never receives scenario values. Reference factors reviewed 2026-11-26 UTC.
+Bills, prices and scenarios stay in the browser. Explicitly saved scenarios use `coolcode:heatbench:scenarios:v1`; clearing site storage removes them. The standard visit counter never receives scenario values. Reference factors reviewed 2026-11-26 UTC.
 
 ## Ready-to-use example
 
 [Electric Baseboard vs Heat Pump Cost Calculator](https://coolcode.ca/heatbench/electric-baseboard-heat-pump.html) opens this scenario in the same tool. Start with 12,000 kWh of electric baseboard heating a year at an example $0.18 per kWh. The heat-pump comparison uses a range of seasonal efficiencies. Enter the heating portion of your electricity bill and your own price.
+
+## Check the bill and rebates
+
+Choose an area after editing the heating scenario. Rebate Routes receives a province or territory and the heat-pump project filter. Tenure stays open. Confirm intake and eligibility with the program.
+
+The Tariff Bench button sends the province and low and high annual kWh only after you click. The transfer uses same-tab session storage under `coolcode:tariffbench:heat-v1`, with a version and timestamp. Tariff Bench removes the entry when read and rejects transfers over five minutes old. Prices, raw bills and scenario names stay here. Only the fixed fragment `#heating` appears in the destination URL.
+
+For each seasonal COP, divide the heat supplied by the pump by that COP. Add any heat delivered by electric resistance backup one for one. Fuel backup contributes no electricity to this figure. With delivered heat and an unspecified existing backup source, enter the actual fuel or select electric backup before comparing. Tariff Bench spreads use evenly over 365 days and compares both options against the same other household use. This is an average, so allow for higher winter use.
